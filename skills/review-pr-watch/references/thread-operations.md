@@ -111,7 +111,7 @@ The script prints the review id; its comments carry the `databaseId` the thread 
 returns:
 
 ```bash
-review_id=$("$post_review" --repo "$repo" --pr "$pr" --sha "$sha" --model "<model name>" "$run_dir/review.json")
+review_id=$("$post_review" --repo "$repo" --pr "$pr" --sha "$sha" "$run_dir/review.json")
 gh api "repos/$repo/pulls/$pr/reviews/$review_id/comments" -q '.[] | {databaseId: .id, path, line}'
 ```
 
@@ -196,7 +196,7 @@ Sources: [git range-diff](https://git-scm.com/docs/git-range-diff).
 # "$run_dir/review.json":
 # {"body": "<review-pr step 5 body shape, plus one verdict line per moved finding>",
 #  "comments": [{"path": "<path>", "line": <n>, "side": "RIGHT", "body": "<comment>"}]}
-"$post_review" --repo "$repo" --pr "$pr" --sha "$sha" --model "<model name>" "$run_dir/review.json"
+"$post_review" --repo "$repo" --pr "$pr" --sha "$sha" "$run_dir/review.json"
 ```
 
 The script exits 3 when the head has moved from `$sha`; restart the pass. It exits 2 naming
@@ -217,7 +217,7 @@ polling progress to the user as non-final messages.
 # "$run_dir/approve.json":
 # {"body": "Approved `<sha7>`.\n\n- **Safe because** <the step 3 fact>, checked at `<path:line>`.\n- **Read first** `<path:line>`: <why the risk sits there>.\n- **Settled** <finding short name> fixed in `<sha7>`; <finding short name> withdrawn.\n\n<details><summary>Evidence</summary>\n\n`<command>` → `<output>`\n</details>",
 #  "comments": []}
-"$post_review" --repo "$repo" --pr "$pr" --sha "$sha" --model "<model name>" --event APPROVE \
+"$post_review" --repo "$repo" --pr "$pr" --sha "$sha" --event APPROVE \
   "$run_dir/approve.json"
 ```
 

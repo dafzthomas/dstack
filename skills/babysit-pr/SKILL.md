@@ -35,11 +35,11 @@ Invoking this skill authorizes, on this PR's own branch: committing, pushing, re
 
 ## Attribution
 
-Every comment, reply and review body this skill posts goes out under the authenticated GitHub account. Prefix each one, inline review comments and approvals included, with this note, naming the model you are running as:
+Every comment, reply and review body this skill posts goes out under the authenticated GitHub account. Prefix each one, inline review comments and approvals included, with this note, where `<login>` is the output of `gh api user -q .login`:
 
 ```md
 > [!NOTE]
-> 🤖 **<model name> responding on behalf of the repository operator**
+> 🤖 **Claude responding on behalf of @<login>**
 
 <comment>
 ```
