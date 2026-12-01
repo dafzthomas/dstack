@@ -34,11 +34,11 @@ thread you did not post.
 
 ## Attribution
 
-Every comment, reply and review body this skill posts goes out under the authenticated GitHub account. Prefix each one, inline review comments and approvals included, with this note, naming the model you are running as:
+Every comment, reply and review body this skill posts goes out under the authenticated GitHub account. Prefix each one, inline review comments and approvals included, with this note, where `<login>` is the output of `gh api user -q .login`:
 
 ```md
 > [!NOTE]
-> 🤖 **<model name> responding on behalf of the repository operator**
+> 🤖 **Claude responding on behalf of @<login>**
 
 <comment>
 ```
@@ -354,7 +354,7 @@ On finishing, unwatch the PR if a watch tool is in use, and settle the thread if
 | Threads, resolve, unresolve | See [thread operations](references/thread-operations.md) |
 | Incremental change | `git range-diff --diff-merges=remerge "$old_base..$reviewed" "$new_base..$sha"` |
 | Reply | `gh api repos/<o>/<r>/pulls/<n>/comments/<databaseId>/replies -f body=...` |
-| Post findings | `"$post_review" --repo <o>/<r> --pr <n> --sha "$sha" --model "<model name>" "$run_dir/review.json"` |
+| Post findings | `"$post_review" --repo <o>/<r> --pr <n> --sha "$sha" "$run_dir/review.json"` |
 | Approve | Same script with `--event APPROVE` and `"comments": []`; exit 4 means auto-merge is armed |
 | Dismiss approval | `gh api --method PUT repos/<o>/<r>/pulls/<n>/reviews/<id>/dismissals -f event=DISMISS -f message=...` |
 

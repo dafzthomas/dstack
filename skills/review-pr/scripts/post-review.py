@@ -103,7 +103,6 @@ def main():
     parser.add_argument('--repo', required=True, help='owner/name')
     parser.add_argument('--pr', required=True, type=int)
     parser.add_argument('--sha', required=True, help='the head SHA the review covers')
-    parser.add_argument('--model', required=True, help='model name for the attribution note')
     parser.add_argument('--event', choices=['COMMENT', 'APPROVE'], default='COMMENT')
     parser.add_argument('--dry-run', action='store_true', help='print the final payload instead of posting')
     parser.add_argument('payload')
@@ -135,7 +134,8 @@ def main():
         print('\n'.join(problems + ['Move these findings into the review body, citing path:line.']), file=sys.stderr)
         sys.exit(2)
 
-    note = f'{NOTE_START} **{args.model} responding on behalf of the repository operator**\n\n'
+    me = gh('api', 'user', '-q', '.login').strip()
+    note = f'{NOTE_START} **Claude responding on behalf of @{me}**\n\n'
     review = {
         'commit_id': args.sha,
         'event': args.event,
@@ -146,7 +146,6 @@ def main():
         print(json.dumps(review, indent=2, ensure_ascii=False))
         return
 
-    me = gh('api', 'user', '-q', '.login').strip()
     for existing in gh_pages(f'{pull}/reviews'):
         if existing['user']['login'] != me or existing['commit_id'] != args.sha:
             continue

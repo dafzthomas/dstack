@@ -33,11 +33,11 @@ the findings locally instead.
 
 ## Attribution
 
-Every review this skill posts goes out under the authenticated GitHub account. Its body and each inline comment open with this note, naming the model you are running as:
+Every review this skill posts goes out under the authenticated GitHub account. Its body and each inline comment open with this note, where `<login>` is the output of `gh api user -q .login`:
 
 ```md
 > [!NOTE]
-> 🤖 **<model name> responding on behalf of the repository operator**
+> 🤖 **Claude responding on behalf of @<login>**
 
 <comment>
 ```
@@ -327,7 +327,7 @@ nothing when the same review already exists. `--dry-run` prints the final payloa
 # "$review_dir/review.json":
 # {"body": "<summary>",
 #  "comments": [{"path": "<path>", "line": <n>, "side": "RIGHT", "body": "<comment>"}]}
-scripts/post-review.py --repo <o>/<r> --pr <n> --sha "$sha" --model "<model name>" \
+scripts/post-review.py --repo <o>/<r> --pr <n> --sha "$sha" \
   "$review_dir/review.json"
 ```
 
@@ -362,7 +362,7 @@ When posting is authorized, post it as a `COMMENT` with no inline comments:
 # "$review_dir/review.json":
 # {"body": "Reviewed `<sha7>`. No findings.\n\n<details><summary>Evidence</summary>\n\nSafe because <the step 3 fact>. Checked at <path:line or script>: `<command>` → `<output>`.\n</details>",
 #  "comments": []}
-scripts/post-review.py --repo <o>/<r> --pr <n> --sha "$sha" --model "<model name>" \
+scripts/post-review.py --repo <o>/<r> --pr <n> --sha "$sha" \
   "$review_dir/review.json"
 ```
 
@@ -385,7 +385,7 @@ Act on that rule. Do not write "Not a merge" on the PR.
 | Conventions | Docs (`CLAUDE.md`, `AGENTS.md`, `CONTRIBUTING.md`, lint config), then sibling code |
 | Head SHA | `gh pr view <n> --repo <o>/<r> --json headRefOid -q .headRefOid` |
 | Verify line | `... \| base64 -d \| awk -v a=<a> -v b=<b> 'NR>=a && NR<=b {print NR": "$0}'` |
-| Post | `scripts/post-review.py --repo <o>/<r> --pr <n> --sha "$sha" --model "<model name>" "$review_dir/review.json"` |
+| Post | `scripts/post-review.py --repo <o>/<r> --pr <n> --sha "$sha" "$review_dir/review.json"` |
 | Clean verdict | Same call with `"comments": []`; one line with the SHA, the safety fact and commands collapsed in `<details>` |
 
 ## Common mistakes
